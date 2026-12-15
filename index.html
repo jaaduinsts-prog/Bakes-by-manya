@@ -1,0 +1,359 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <meta name="description" content="Bakes by Manya — handcrafted cakes, artisanal bakes and custom celebration cakes in Bhopal." />
+  <title>Bakes by Manya | Artisanal Patisserie, Bhopal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      vanilla:'#FDFBF7', cocoa:'#2C1E1A', berry:'#C47B84', caramel:'#C89B6E', blush:'#F4EAE6', sage:'#54765D'
+    }, fontFamily: { display:['Cormorant Garamond','serif'], sans:['Plus Jakarta Sans','sans-serif'] } } } };
+  </script>
+  <style>
+    :root{--vanilla:#FDFBF7;--cocoa:#2C1E1A;--berry:#C47B84;--caramel:#C89B6E;--blush:#F4EAE6}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px} body{background:var(--vanilla);color:var(--cocoa);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+    .display{font-family:'Cormorant Garamond',serif}.glass{background:rgba(253,251,247,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .hero{background-image:linear-gradient(90deg,rgba(31,20,17,.78),rgba(31,20,17,.42) 58%,rgba(31,20,17,.2)),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2200&q=88');background-position:center;background-size:cover}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:10px;font-weight:800}.section-kicker{color:#A77A55;letter-spacing:.22em;text-transform:uppercase;font-size:10px;font-weight:800}
+    .btn-primary{background:var(--cocoa);color:#fff;transition:.25s}.btn-primary:hover{background:#51382f;transform:translateY(-1px)}
+    .btn-outline{border:1px solid rgba(44,30,26,.24);transition:.2s}.btn-outline:hover{border-color:var(--cocoa);background:#fff}
+    .menu-tab.active{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}.menu-tab{border:1px solid #e8ddd5;white-space:nowrap}
+    .product-card{border:1px solid #eee5dd;transition:transform .25s,box-shadow .25s}.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(44,30,26,.07)}
+    .drawer{transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.drawer.open{transform:translateX(0)}
+    .scrim{opacity:0;pointer-events:none;transition:opacity .3s}.scrim.show{opacity:1;pointer-events:auto}
+    .mobile-menu{max-height:0;overflow:hidden;transition:max-height .3s}.mobile-menu.open{max-height:340px}
+    .date-pill.selected,.slot-pill.selected,.choice-pill.selected{background:var(--cocoa);color:white;border-color:var(--cocoa)}
+    .gallery-card img{transition:transform .55s}.gallery-card:hover img{transform:scale(1.06)}
+    .gallery-card{overflow:hidden}.field{width:100%;border:1px solid #e7ddd5;background:#fffaf6;border-radius:12px;padding:12px 14px;font-size:13px;outline:none;transition:border .2s}.field:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(200,155,110,.13)}
+    .field-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#806b60;display:block;margin-bottom:7px}
+    .qty-btn{width:29px;height:29px;border:1px solid #e7ddd5;border-radius:50%;display:inline-grid;place-items:center;font-weight:700}
+    .toast{transform:translateY(15px);opacity:0;pointer-events:none;transition:.25s}.toast.show{transform:translateY(0);opacity:1}
+    .pass-pattern{background-image:radial-gradient(#c89b6e22 1px,transparent 1px);background-size:12px 12px}
+    @media(max-width:640px){.hero{background-position:58% center}.hero h1{font-size:3.55rem;line-height:.92}.sticky-cart{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+  </style>
+</head>
+<body>
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-[#2C1E1A]/[.07]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 shrink-0" aria-label="Bakes by Manya home">
+        <svg width="43" height="43" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M8 34.5h32M11 31.5h26l-2.4-12H13.4l-2.4 12Z" stroke="#C89B6E" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M15 19.5c.5-4.1 4.1-6.8 9-6.8s8.5 2.7 9 6.8M24 12.4c-2.1-2.7-1.5-5.2.4-6.8 2.5 2.1 2.5 4.3-.4 6.8Z" stroke="#C89B6E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M19 24.5v3m5-3v3m5-3v3M7 38.5h34" stroke="#C89B6E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 9c2.3.2 3.7 1.5 4.2 3.7M36 9c-2.3.2-3.7 1.5-4.2 3.7" stroke="#C89B6E" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block text-[12px] sm:text-[13px] tracking-[.2em] font-extrabold">BAKES BY MANYA</span>
+          <span class="block text-[8px] tracking-[.32em] mt-1 text-[#9A7A65]">ARTISANAL PATISSERIE</span>
+        </span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-[11px] font-bold tracking-wide text-[#604c43]">
+        <a class="hover:text-[#C47B84]" href="#menu">Menu</a><a class="hover:text-[#C47B84]" href="#custom">Custom Cake</a><a class="hover:text-[#C47B84]" href="#gallery">Gallery</a><button class="hover:text-[#C47B84]" onclick="openOrders()">My Orders</button>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="openCart()" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#2C1E1A] text-white px-5 py-3 text-[10px] font-extrabold tracking-wide hover:bg-[#51382f] transition">Order Bag <span id="bagCount" class="bg-white/15 rounded-full px-2 py-0.5">0</span></button>
+        <button onclick="toggleMobile()" class="lg:hidden w-11 h-11 rounded-full border border-[#2C1E1A]/15 grid place-items-center" aria-label="Open navigation"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button onclick="openCart()" class="sm:hidden w-11 h-11 rounded-full bg-[#2C1E1A] text-white grid place-items-center relative" aria-label="Open order bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="mobileBagDot" class="absolute -top-1 -right-1 bg-[#C47B84] text-white text-[9px] rounded-full min-w-4 h-4 grid place-items-center">0</span></button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-menu lg:hidden bg-[#FDFBF7] border-t border-[#2C1E1A]/10">
+      <nav class="px-6 py-4 grid gap-4 text-sm font-semibold"><a onclick="toggleMobile()" href="#menu">Menu</a><a onclick="toggleMobile()" href="#custom">Custom Cake</a><a onclick="toggleMobile()" href="#gallery">Gallery</a><button class="text-left" onclick="toggleMobile();openOrders()">My Orders</button><button class="text-left" onclick="toggleMobile();openCart()">Order Bag (<span id="mobileNavCount">0</span>)</button></nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero min-h-[690px] md:min-h-[760px] flex items-center pt-24">
+      <div class="max-w-7xl mx-auto w-full px-6 lg:px-8 py-20">
+        <div class="max-w-[690px] text-white">
+          <div class="inline-flex items-center gap-2 border border-white/30 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D8B58D]"></span><span class="eyebrow text-[8px] sm:text-[9px] tracking-[.15em]">100% Eggless Options&nbsp; • &nbsp;Handcrafted in Bhopal&nbsp; • &nbsp;Baked to Order</span>
+          </div>
+          <p class="display italic text-[#E7C7A8] text-2xl sm:text-3xl mb-2">A little sweetness, made personal.</p>
+          <h1 class="display text-[4rem] sm:text-[5.4rem] leading-[.91] font-medium tracking-[-.025em]">Handcrafted Cakes &amp; Artisanal Bakes for Life's Sweetest Moments.</h1>
+          <p class="mt-7 text-white/75 text-sm leading-7 max-w-[470px]">Thoughtfully baked, beautifully finished, and made to make your celebrations feel like yours.</p>
+          <div class="flex flex-wrap gap-3 mt-9">
+            <a href="#menu" class="btn-primary rounded-full px-7 py-4 text-[10px] tracking-[.13em] uppercase font-extrabold">Order Menu <span class="ml-3">↗</span></a>
+            <a href="#custom" class="rounded-full px-7 py-4 text-[10px] tracking-[.13em] uppercase font-extrabold border border-white/50 text-white hover:bg-white hover:text-[#2C1E1A] transition">Design Custom Cake</a>
+          </div>
+          <div class="flex items-center gap-5 mt-14 text-[9px] uppercase tracking-[.16em] text-white/65"><span>Small-batch baking</span><span class="w-1 h-1 rounded-full bg-[#C89B6E]"></span><span>Made with care</span><span class="w-1 h-1 rounded-full bg-[#C89B6E]"></span><span>Bhopal, India</span></div>
+        </div>
+      </div>
+      <div class="absolute right-8 bottom-9 hidden md:flex items-center gap-3 text-white/60 text-[9px] tracking-[.2em] uppercase"><span class="w-10 h-px bg-white/50"></span>Scroll to discover</div>
+    </section>
+
+    <section class="py-16 border-b border-[#2C1E1A]/[.07]">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><p class="display text-3xl">01</p><p class="eyebrow text-[#94735D] mt-1">Made to order</p></div>
+        <div><p class="display text-3xl">02</p><p class="eyebrow text-[#94735D] mt-1">Thoughtful details</p></div>
+        <div><p class="display text-3xl">03</p><p class="eyebrow text-[#94735D] mt-1">Eggless options</p></div>
+        <div><p class="display text-3xl">04</p><p class="eyebrow text-[#94735D] mt-1">Bhopal studio</p></div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-24 md:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div><p class="section-kicker mb-3">The good things</p><h2 class="display text-5xl md:text-6xl">A menu worth<br class="hidden sm:block"> slowing down for.</h2></div>
+          <p class="text-xs leading-6 text-[#806d63] max-w-sm">A considered collection of celebration favourites and little treats. Choose your favourites and add them straight to your order bag.</p>
+        </div>
+        <div id="menuTabs" class="flex gap-2 overflow-x-auto pb-3 mb-8"></div>
+        <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <p class="text-[10px] text-[#947f73] mt-6">All prices in INR. Please share allergy or dietary requirements in your order notes before placing an order.</p>
+      </div>
+    </section>
+
+    <section id="custom" class="bg-[#F4EAE6] py-24 md:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-20 items-center">
+          <div>
+            <p class="section-kicker mb-3">The custom cake studio</p>
+            <h2 class="display text-5xl md:text-6xl leading-[.98]">Your celebration.<br><i>In every detail.</i></h2>
+            <p class="text-sm text-[#766057] leading-7 mt-6 max-w-md">Start with a flavour you love, choose your size, and tell us the little details that will make it yours. We'll receive your brief with your order.</p>
+            <div class="mt-9 flex items-center gap-4"><div class="w-12 h-12 rounded-full bg-white grid place-items-center text-[#C89B6E] text-xl">✳</div><p class="text-[11px] leading-5 text-[#806d63]">Custom designs are prepared with care.<br>Final details can be confirmed after we receive your order.</p></div>
+          </div>
+          <div class="bg-[#FDFBF7] rounded-[26px] p-6 sm:p-9 shadow-[0_22px_70px_rgba(44,30,26,.07)]">
+            <div class="flex justify-between items-center mb-7"><div><p class="eyebrow text-[#A77A55]">Build your cake</p><h3 class="display text-3xl mt-1">The celebration edit</h3></div><span class="text-2xl text-[#C89B6E]">✳</span></div>
+            <div class="mb-6"><label class="field-label">Choose your weight</label><div id="weightChoices" class="grid grid-cols-4 gap-2"></div></div>
+            <div class="mb-6"><label class="field-label">Choose your flavour</label><div id="flavourChoices" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></div>
+            <div class="mb-6"><label class="field-label">Your preference</label><div id="preferenceChoices" class="grid grid-cols-2 gap-2"></div></div>
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+              <label><span class="field-label">Text on cake <span class="normal-case tracking-normal font-normal">(optional)</span></span><input id="cakeText" maxlength="45" class="field" placeholder="e.g. Happy 25th, Aanya!"></label>
+              <label><span class="field-label">Theme / colour note</span><input id="cakeTheme" maxlength="100" class="field" placeholder="e.g. Pastel floral, gold drip"></label>
+            </div>
+            <div class="flex items-center justify-between border-t border-[#eee4dc] pt-5 gap-4">
+              <div><p class="text-[9px] uppercase tracking-[.15em] text-[#927b6d] font-extrabold">Estimated cake price</p><p id="customPrice" class="display text-4xl mt-1">₹950</p></div>
+              <button onclick="addCustomCake()" class="btn-primary rounded-full px-6 py-4 text-[10px] uppercase tracking-[.12em] font-extrabold">Add Custom Cake <span class="ml-2">＋</span></button>
+            </div>
+            <p class="text-[9px] text-[#9a887e] mt-4 leading-5">Estimate varies by design complexity and availability. We'll review your notes before confirming the final order.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-24 md:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-10"><p class="section-kicker mb-3">A little inspiration</p><h2 class="display text-5xl md:text-6xl">Made for the moment.</h2><p class="text-xs text-[#806d63] mt-4">A visual moodboard of the sweet details we love.</p></div>
+        <div id="galleryFilters" class="flex justify-center flex-wrap gap-2 mb-8"></div>
+        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"></div>
+      </div>
+    </section>
+
+    <section class="bg-[#2C1E1A] text-[#FDFBF7] py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14"><p class="eyebrow text-[#D5B18A] mb-4">The details that matter</p><h2 class="display text-5xl md:text-6xl">A little care in<br>every slice.</h2><p class="text-white/55 text-xs leading-6 mt-5">The experience we're committed to bringing to every bake, from the first message to the last crumb.</p></div>
+        <div class="grid md:grid-cols-3 gap-10">
+          <article class="text-center px-4"><span class="display text-4xl text-[#D5B18A]">01</span><h3 class="display text-3xl mt-3">Fresh cream finish</h3><p class="text-xs text-white/55 leading-6 mt-3">A light, carefully finished look with attention to balance, texture and the small finishing touches.</p></article>
+          <article class="text-center px-4"><span class="display text-4xl text-[#D5B18A]">02</span><h3 class="display text-3xl mt-3">Rich eggless bakes</h3><p class="text-xs text-white/55 leading-6 mt-3">Eggless options made with the same love for flavour, softness and a satisfying slice.</p></article>
+          <article class="text-center px-4"><span class="display text-4xl text-[#D5B18A]">03</span><h3 class="display text-3xl mt-3">Personal designs</h3><p class="text-xs text-white/55 leading-6 mt-3">Custom colour palettes, messages and themes shaped around the occasion you're celebrating.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-14">
+        <div><p class="section-kicker mb-3">For your big moments</p><h2 class="display text-5xl md:text-6xl">A celebration<br>on a grander scale.</h2><p class="text-sm text-[#806d63] leading-7 mt-5 max-w-md">Planning a wedding, a milestone event or a thoughtful gifting moment? Tell us a little about it and we'll get back to you with the next steps.</p><div class="mt-9 space-y-4 text-xs text-[#725e54]"><p class="flex gap-3"><span class="text-[#C89B6E]">✳</span> Wedding and tiered celebration cakes</p><p class="flex gap-3"><span class="text-[#C89B6E]">✳</span> Corporate and festive gifting hampers</p><p class="flex gap-3"><span class="text-[#C89B6E]">✳</span> Custom quantities and event-led designs</p></div></div>
+        <form id="inquiryForm" class="bg-[#F4EAE6] rounded-[24px] p-6 sm:p-9" onsubmit="submitInquiry(event)">
+          <p class="eyebrow text-[#A77A55]">Let's plan something lovely</p><h3 class="display text-3xl mt-2 mb-6">Wedding &amp; Bulk Hamper Inquiry</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label><span class="field-label">Your name</span><input id="inqName" required class="field" placeholder="Full name"></label>
+            <label><span class="field-label">Phone number</span><input id="inqPhone" required type="tel" pattern="[0-9+\s()-]{10,16}" class="field" placeholder="Your contact number"></label>
+            <label class="sm:col-span-2"><span class="field-label">I'm interested in</span><select id="inqType" class="field"><option>Wedding / tiered cake</option><option>Bulk gifting hampers</option><option>Corporate gifting</option><option>Special celebration</option></select></label>
+            <label class="sm:col-span-2"><span class="field-label">A few details</span><textarea id="inqDetails" rows="3" class="field resize-none" placeholder="Date, quantity, theme or anything you'd like us to know"></textarea></label>
+          </div>
+          <button class="btn-primary rounded-full px-7 py-4 text-[10px] uppercase tracking-[.13em] font-extrabold mt-5 w-full">Send Inquiry <span class="ml-2">↗</span></button>
+          <p id="inquirySuccess" class="hidden text-xs text-[#54765D] font-semibold mt-4" role="status"></p>
+          <p class="text-[9px] text-[#927d72] mt-3">Your inquiry is saved in this browser for this demo. No message is sent to the bakery.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#F4EAE6] border-t border-[#2C1E1A]/10 pt-12 pb-28 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-[1.4fr_1fr_1fr] gap-10 pb-10">
+        <div><a href="#home" class="inline-flex items-center gap-3"><svg width="43" height="43" viewBox="0 0 48 48" fill="none"><path d="M8 34.5h32M11 31.5h26l-2.4-12H13.4l-2.4 12Z" stroke="#C89B6E" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 19.5c.5-4.1 4.1-6.8 9-6.8s8.5 2.7 9 6.8M24 12.4c-2.1-2.7-1.5-5.2.4-6.8 2.5 2.1 2.5 4.3-.4 6.8Z" stroke="#C89B6E" stroke-width="1.5" stroke-linecap="round"/><path d="M19 24.5v3m5-3v3m5-3v3M7 38.5h34" stroke="#C89B6E" stroke-width="1.5" stroke-linecap="round"/></svg><span><b class="block text-[12px] tracking-[.2em]">BAKES BY MANYA</b><small class="block text-[8px] tracking-[.32em] mt-1 text-[#9A7A65]">ARTISANAL PATISSERIE</small></span></a><p class="text-xs text-[#806d63] leading-6 mt-5 max-w-xs">Small-batch bakes, thoughtful details and sweet moments made in Bhopal.</p></div>
+        <div><p class="eyebrow mb-4">Studio details</p><p class="text-xs leading-7 text-[#725e54]">Bhopal, Madhya Pradesh<br>Baked Fresh Daily: 10:00 AM – 8:30 PM<br>100% Eggless Friendly • Pre-Orders Welcome</p></div>
+        <div><p class="eyebrow mb-4">Explore</p><div class="grid gap-3 text-xs text-[#725e54]"><a href="#menu">The Menu</a><a href="#custom">Custom Cake Studio</a><a href="#gallery">Gallery</a><button onclick="openOrders()" class="text-left">My Orders</button><button onclick="openCart()" class="text-left">Order Bag</button></div></div>
+      </div>
+      <div class="border-t border-[#2C1E1A]/10 pt-5 flex flex-col sm:flex-row justify-between gap-2 text-[9px] tracking-wide text-[#927d72]"><span>© <span id="year"></span> Bakes by Manya. Made with care.</span><span>BHOPAL · MADHYA PRADESH · INDIA</span></div>
+    </div>
+  </footer>
+
+  <div id="stickyCart" class="sticky-cart fixed bottom-0 inset-x-0 z-30 bg-[#2C1E1A] text-white px-5 py-3 shadow-[0_-8px_30px_rgba(44,30,26,.15)] hidden sm:hidden">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4"><div><p class="text-[9px] uppercase tracking-[.15em] text-white/60"><span id="stickyCount">0</span> items in your bag</p><p id="stickyTotal" class="font-bold text-sm mt-0.5">₹0</p></div><button onclick="openCart()" class="bg-[#FDFBF7] text-[#2C1E1A] rounded-full px-6 py-3 text-[10px] uppercase tracking-[.1em] font-extrabold">View Order <span class="ml-2">→</span></button></div>
+  </div>
+
+  <div id="scrim" class="scrim fixed inset-0 z-50 bg-[#1d1411]/55" onclick="closeDrawer()"></div>
+  <aside id="drawer" class="drawer fixed z-[60] top-0 right-0 h-full w-full max-w-[520px] bg-[#FDFBF7] shadow-2xl flex flex-col" aria-label="Order bag and checkout">
+    <div class="px-6 py-5 border-b border-[#2C1E1A]/10 flex items-center justify-between">
+      <div><p class="eyebrow text-[#A77A55]">Your sweet selection</p><h2 id="drawerTitle" class="display text-3xl">Your Order Bag</h2></div>
+      <button onclick="closeDrawer()" class="w-10 h-10 rounded-full border border-[#2C1E1A]/15 grid place-items-center text-xl" aria-label="Close drawer">×</button>
+    </div>
+    <div id="drawerContent" class="flex-1 overflow-y-auto px-6 py-5"></div>
+  </aside>
+
+  <div id="lightbox" class="fixed inset-0 z-[80] bg-[#1b120f]/95 hidden items-center justify-center p-5" onclick="closeLightbox()">
+    <button class="absolute top-5 right-6 text-white text-4xl" aria-label="Close image">×</button><img id="lightboxImage" alt="Cake gallery enlarged view" class="max-h-[85vh] max-w-full object-contain rounded-lg shadow-2xl" onclick="event.stopPropagation()">
+  </div>
+  <div id="toast" class="toast fixed z-[100] bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 bg-[#2C1E1A] text-white rounded-full px-5 py-3 text-xs shadow-xl"></div>
+
+<script>
+const PRODUCTS = [
+ {id:'belgian',cat:'Signature Cakes',name:'Belgian Chocolate Truffle',desc:'Deep cocoa sponge layered with silky chocolate ganache.',size:'0.5 kg',price:950,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=82'},
+ {id:'biscoff',cat:'Signature Cakes',name:'Lotus Biscoff Cheesecake',desc:'Creamy cheesecake with a caramelised biscuit finish.',size:'0.5 kg',price:1250,img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=82'},
+ {id:'redvelvet',cat:'Signature Cakes',name:'Red Velvet Cream Cheese',desc:'Velvety cocoa sponge with a smooth cream cheese-style frosting.',size:'0.5 kg',price:899,img:'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=82'},
+ {id:'pineapple',cat:'Signature Cakes',name:'Pineapple Cloud Cake',desc:'Soft vanilla sponge, bright pineapple and a delicate cream finish.',size:'0.5 kg',price:799,img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=82'},
+ {id:'bento',cat:'Bento & Tubs',name:'Custom Message Bento Cake',desc:'A petite cake with your message and a little personality.',size:'250 g',price:450,img:'https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=700&q=82'},
+ {id:'tresleches',cat:'Bento & Tubs',name:'Classic Tres Leches Tub',desc:'A soft, milky sponge dessert served chilled in a tub.',size:'Single tub',price:350,img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=82'},
+ {id:'brownie',cat:'Brownies & Cupcakes',name:'Fudgy Walnut Brownie Box',desc:'Rich, fudgy squares with toasted walnut crunch.',size:'Box of 4',price:480,img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=82'},
+ {id:'cupcakes',cat:'Brownies & Cupcakes',name:'Assorted Cupcakes',desc:'A cheerful mix of small-batch flavours and swirls.',size:'Box of 6',price:540,img:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=82'},
+ {id:'hamper',cat:'Gifting Hampers',name:'Luxury Celebration Hamper',desc:'A curated selection of sweet treats, packed for gifting.',size:'Gift box',price:1499,img:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=82'}
+];
+const CATEGORIES=['Signature Cakes','Bento & Tubs','Brownies & Cupcakes','Gifting Hampers'];
+const GALLERY=[
+ {cat:'Birthday Cakes',src:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85',alt:'Elegant layered celebration cake'},
+ {cat:'Birthday Cakes',src:'https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=1000&q=85',alt:'Minimal pastel birthday cake'},
+ {cat:'Wedding & Tiered',src:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85',alt:'Romantic wedding celebration details'},
+ {cat:'Wedding & Tiered',src:'https://images.unsplash.com/photo-1535254973040-607b大?auto=format&fit=crop&w=1000&q=85',alt:'Wedding cake inspiration'},
+ {cat:'Bento & Hampers',src:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85',alt:'Small artisanal cake'},
+ {cat:'Bento & Hampers',src:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85',alt:'Thoughtful gift hamper'},
+ {cat:'Birthday Cakes',src:'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=1000&q=85',alt:'Red velvet cake slice'},
+ {cat:'Bento & Hampers',src:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1000&q=85',alt:'Assorted cupcakes'}
+];
+// Replace a malformed optional inspiration URL with a known reliable image.
+GALLERY[3].src='https://images.unsplash.com/photo-1535254973040-607b7f2e5e?auto=format&fit=crop&w=1000&q=85';
+let cart=JSON.parse(localStorage.getItem('bbm_cart')||'[]');
+let activeCategory=CATEGORIES[0], galleryFilter='All';
+let cake={weight:'0.5 kg',flavour:'Belgian Chocolate',preference:'100% Eggless'};
+let selectedDate='',selectedSlot='11:00 AM – 1:00 PM',fulfillment='Self Pickup';
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem('bbm_cart',JSON.stringify(cart));updateCounts()}
+function count(){return cart.reduce((s,x)=>s+x.qty,0)}
+function total(){return cart.reduce((s,x)=>s+x.price*x.qty,0)}
+function updateCounts(){
+ const n=count();['bagCount','mobileBagDot','mobileNavCount','stickyCount'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=n});
+ document.getElementById('stickyTotal').textContent=money(total());
+ document.getElementById('stickyCart').classList.toggle('hidden',n===0);
+}
+function renderMenu(){
+ document.getElementById('menuTabs').innerHTML=CATEGORIES.map(c=>`<button class="menu-tab ${c===activeCategory?'active':''} rounded-full px-5 py-3 text-[10px] font-extrabold tracking-wide" onclick="setCategory('${c}')">${c}</button>`).join('');
+ const items=PRODUCTS.filter(p=>p.cat===activeCategory);
+ document.getElementById('menuGrid').innerHTML=items.map(p=>{
+  const line=cart.find(x=>x.id===p.id),qty=line?.qty||0;
+  return `<article class="product-card rounded-2xl overflow-hidden bg-white">
+   <div class="relative aspect-[4/3] overflow-hidden bg-[#eee5dd]"><img src="${p.img}" alt="${esc(p.name)}" class="w-full h-full object-cover" loading="lazy"><span class="absolute top-3 left-3 bg-[#e4f0e4] text-[#426b49] rounded-full px-3 py-1.5 text-[8px] uppercase tracking-[.12em] font-extrabold">✓ Veg / Eggless</span></div>
+   <div class="p-4"><div class="flex justify-between items-start gap-2"><h3 class="display text-[24px] leading-[1.02]">${esc(p.name)}</h3><span class="font-extrabold text-xs shrink-0 mt-1">${money(p.price)}</span></div><p class="text-[10px] text-[#87766c] leading-5 mt-2 min-h-[40px]">${esc(p.desc)}</p><div class="flex justify-between items-center mt-4 pt-3 border-t border-[#f0e9e3]"><span class="text-[9px] uppercase tracking-[.12em] text-[#9b887c] font-bold">${esc(p.size)}</span><div id="controls-${p.id}">${qty?stepperHTML(p.id,qty):`<button onclick="addProduct('${p.id}')" class="rounded-full border border-[#2C1E1A]/20 px-4 py-2 text-[9px] font-extrabold uppercase tracking-wide hover:bg-[#2C1E1A] hover:text-white transition">＋ Add</button>`}</div></div></div></article>`;
+ }).join('');
+}
+function setCategory(c){activeCategory=c;renderMenu()}
+function stepperHTML(id,qty){return `<div class="flex items-center gap-2"><button class="qty-btn" onclick="changeQty('${id}',-1)" aria-label="Decrease quantity">−</button><b class="text-xs w-3 text-center">${qty}</b><button class="qty-btn" onclick="changeQty('${id}',1)" aria-label="Increase quantity">+</button></div>`}
+function addProduct(id){const p=PRODUCTS.find(x=>x.id===id);const line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({...p,qty:1,kind:'product'});persist();renderMenu();toast(`${p.name} added to your bag`)}
+function changeQty(id,d){const line=cart.find(x=>x.id===id);if(!line)return;line.qty+=d;if(line.qty<=0)cart=cart.filter(x=>x.id!==id);persist();renderMenu();if(document.getElementById('drawer').classList.contains('open'))renderDrawer()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);persist();renderMenu();renderDrawer()}
+function buildChoices(){
+ const weights=['0.5 kg','1 kg','1.5 kg','2 kg'],flavours=['Belgian Chocolate','Lotus Biscoff','Vanilla Fresh Berry','Red Velvet','Pistachio Rose'],prefs=['100% Eggless','Regular'];
+ document.getElementById('weightChoices').innerHTML=weights.map(w=>`<button class="choice-pill ${cake.weight===w?'selected':''} border border-[#e8ddd5] rounded-xl py-3 text-[10px] font-bold" onclick="setCake('weight','${w}')">${w}</button>`).join('');
+ document.getElementById('flavourChoices').innerHTML=flavours.map(f=>`<button class="choice-pill ${cake.flavour===f?'selected':''} border border-[#e8ddd5] rounded-xl py-3 px-2 text-[9px] font-bold" onclick="setCake('flavour','${f}')">${f}</button>`).join('');
+ document.getElementById('preferenceChoices').innerHTML=prefs.map(p=>`<button class="choice-pill ${cake.preference===p?'selected':''} border border-[#e8ddd5] rounded-xl py-3 text-[10px] font-bold" onclick="setCake('preference','${p}')">${p}</button>`).join('');
+ updateCakePrice();
+}
+function cakePrice(){const base={'Belgian Chocolate':950,'Lotus Biscoff':1250,'Vanilla Fresh Berry':1050,'Red Velvet':999,'Pistachio Rose':1399}[cake.flavour];const factor={'0.5 kg':1,'1 kg':1.85,'1.5 kg':2.7,'2 kg':3.5}[cake.weight];return Math.round(base*factor/10)*10}
+function setCake(k,v){cake[k]=v;buildChoices()}
+function updateCakePrice(){document.getElementById('customPrice').textContent=money(cakePrice())}
+function addCustomCake(){
+ const id='custom-'+Date.now(),text=document.getElementById('cakeText').value.trim(),theme=document.getElementById('cakeTheme').value.trim();
+ cart.push({id,kind:'custom',name:'Custom Celebration Cake',desc:`${cake.weight} · ${cake.flavour} · ${cake.preference}`,specs:{...cake,text,theme},price:cakePrice(),size:cake.weight,qty:1});
+ persist();openCart();toast('Your custom cake has been added');
+}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('show');document.body.style.overflow='hidden';renderDrawer()}
+function openOrders(){document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('show');document.body.style.overflow='hidden';renderOrders()}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('show');document.body.style.overflow=''}
+function renderDrawer(){
+ document.getElementById('drawerTitle').textContent='Your Order Bag';
+ if(!cart.length){document.getElementById('drawerContent').innerHTML=`<div class="h-full min-h-[380px] flex flex-col items-center justify-center text-center"><div class="w-16 h-16 rounded-full bg-[#F4EAE6] grid place-items-center text-2xl">♡</div><h3 class="display text-3xl mt-5">Your bag is taking a pause.</h3><p class="text-xs text-[#89776d] mt-2">Add something lovely from our menu.</p><button onclick="closeDrawer();document.getElementById('menu').scrollIntoView()" class="btn-primary rounded-full px-7 py-4 text-[10px] font-extrabold uppercase tracking-wide mt-6">Explore the menu</button></div>`;return}
+ const items=cart.map(x=>`<div class="flex gap-3 py-4 border-b border-[#eee5dd]"><div class="flex-1 min-w-0"><div class="flex justify-between gap-3"><h4 class="display text-[22px] leading-5">${esc(x.name)}</h4><b class="text-xs shrink-0">${money(x.price*x.qty)}</b></div><p class="text-[10px] text-[#8c786d] mt-2">${esc(x.desc||x.size)}</p>${x.kind==='custom'?`<p class="text-[9px] leading-5 text-[#9a7864] mt-1">${esc(x.specs.text?'Cake text: '+x.specs.text:'No cake text')}${x.specs.theme?' · '+esc(x.specs.theme):''}</p>`:''}<div class="flex items-center gap-3 mt-3"><button class="qty-btn" onclick="changeQty('${x.id}',-1)">−</button><b class="text-xs">${x.qty}</b><button class="qty-btn" onclick="changeQty('${x.id}',1)">+</button><button onclick="removeItem('${x.id}')" class="text-[9px] uppercase tracking-wide text-[#B16E75] font-bold ml-2">Remove</button></div></div></div>`).join('');
+ const subtotal=total(),pack=40,delivery=fulfillment==='Bhopal Local Delivery'?80:0;
+ document.getElementById('drawerContent').innerHTML=`<div>${items}</div>
+ <div class="pt-5"><p class="field-label mb-3">How would you like to receive it?</p><div class="grid grid-cols-2 gap-2"><button onclick="setFulfillment('Self Pickup')" class="choice-pill ${fulfillment==='Self Pickup'?'selected':''} border border-[#e8ddd5] rounded-xl py-3 text-[10px] font-bold">Self Pickup</button><button onclick="setFulfillment('Bhopal Local Delivery')" class="choice-pill ${fulfillment==='Bhopal Local Delivery'?'selected':''} border border-[#e8ddd5] rounded-xl py-3 text-[10px] font-bold">Bhopal Local Delivery</button></div></div>
+ <div class="mt-6"><p class="field-label mb-3">Choose your date</p><div id="dateChoices" class="grid grid-cols-4 gap-2"></div></div>
+ <div class="mt-5"><p class="field-label mb-3">Choose a time slot</p><div id="slotChoices" class="grid grid-cols-1 gap-2">${['11:00 AM – 1:00 PM','2:00 PM – 5:00 PM','5:00 PM – 8:00 PM'].map(s=>`<button onclick="setSlot('${s}')" class="slot-pill ${selectedSlot===s?'selected':''} border border-[#e8ddd5] rounded-xl py-3 text-[10px] font-bold">${s}</button>`).join('')}</div></div>
+ <form id="checkoutForm" onsubmit="placeOrder(event)" class="mt-6 space-y-4">
+  <p class="field-label">Your details</p><label class="block"><span class="field-label">Full name</span><input id="custName" required class="field" autocomplete="name" placeholder="Name for the order"></label>
+  <label class="block"><span class="field-label">Phone number</span><input id="custPhone" required type="tel" pattern="[0-9+\\s()-]{10,16}" class="field" autocomplete="tel" placeholder="10-digit contact number"></label>
+  <label id="addressWrap" class="${fulfillment==='Bhopal Local Delivery'?'block':'hidden'}"><span class="field-label">Delivery address</span><textarea id="custAddress" ${fulfillment==='Bhopal Local Delivery'?'required':''} rows="2" class="field resize-none" placeholder="House, street, area and landmark"></textarea></label>
+  <label class="block"><span class="field-label">Gift card message <span class="normal-case tracking-normal font-normal">(optional)</span></span><textarea id="giftMessage" rows="2" maxlength="180" class="field resize-none" placeholder="Add a little note to your gift"></textarea></label>
+  <div class="bg-[#F4EAE6] rounded-2xl p-4 mt-5"><div class="flex justify-between text-[11px] text-[#806d63] mb-2"><span>Subtotal</span><span>${money(subtotal)}</span></div><div class="flex justify-between text-[11px] text-[#806d63] mb-2"><span>Packaging</span><span>${money(pack)}</span></div><div class="flex justify-between text-[11px] text-[#806d63] mb-3"><span>${fulfillment==='Bhopal Local Delivery'?'Local delivery':'Pickup'}</span><span>${money(delivery)}</span></div><div class="border-t border-[#ddcec3] pt-3 flex justify-between items-center"><b class="text-[10px] uppercase tracking-wide">Grand total</b><strong class="display text-3xl">${money(subtotal+pack+delivery)}</strong></div></div>
+  <button type="submit" class="btn-primary rounded-full w-full py-4 text-[10px] uppercase tracking-[.15em] font-extrabold">Place Order <span class="ml-2">→</span></button>
+  <p class="text-[9px] text-center leading-5 text-[#9a887e]">This sample storefront stores orders in this browser only. It does not transmit orders to the bakery or process payments.</p>
+ </form>`;
+ renderDateChoices();
+}
+function setFulfillment(v){fulfillment=v;renderDrawer()}
+function setSlot(v){selectedSlot=v;renderDrawer()}
+function renderDateChoices(){
+ const wrap=document.getElementById('dateChoices');if(!wrap)return;
+ const today=new Date();const dates=Array.from({length:14},(_,i)=>{let d=new Date(today);d.setDate(today.getDate()+i);return d});
+ if(!selectedDate)selectedDate=dates[1].toISOString().slice(0,10);
+ wrap.innerHTML=dates.map(d=>{const iso=d.toISOString().slice(0,10),day=d.toLocaleDateString('en-IN',{weekday:'short'}),num=d.getDate(),mon=d.toLocaleDateString('en-IN',{month:'short'});return `<button type="button" onclick="setDate('${iso}')" class="date-pill ${selectedDate===iso?'selected':''} border border-[#e8ddd5] rounded-xl py-2"><span class="block text-[8px] uppercase">${day}</span><b class="block text-sm mt-0.5">${num}</b><span class="block text-[8px]">${mon}</span></button>`}).join('');
+}
+function setDate(v){selectedDate=v;renderDateChoices()}
+function placeOrder(e){
+ e.preventDefault();if(!cart.length)return;
+ const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),address=document.getElementById('custAddress')?.value.trim()||'';
+ if(fulfillment==='Bhopal Local Delivery'&&!address){toast('Please add your delivery address');return}
+ const subtotal=total(),pack=40,delivery=fulfillment==='Bhopal Local Delivery'?80:0;
+ const id='#BBM-'+Math.floor(1000+Math.random()*9000);
+ const order={id,createdAt:new Date().toISOString(),name,phone,address,fulfillment,date:selectedDate,slot:selectedSlot,gift:document.getElementById('giftMessage').value.trim(),items:cart.map(x=>JSON.parse(JSON.stringify(x))),subtotal,packaging:pack,delivery,total:subtotal+pack+delivery,status:'Order Received — Freshly Baked to Order'};
+ let orders=JSON.parse(localStorage.getItem('bbm_orders')||'[]');orders.unshift(order);localStorage.setItem('bbm_orders',JSON.stringify(orders));cart=[];persist();renderMenu();renderPass(order);
+}
+function renderPass(o){
+ document.getElementById('drawerTitle').textContent='Order confirmed';
+ const date=new Date(o.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('drawerContent').innerHTML=`<div class="pass-pattern rounded-[24px] border border-[#e8ddd5] p-6 sm:p-8 text-center"><div class="w-14 h-14 mx-auto rounded-full bg-[#e5efe5] text-[#54765D] grid place-items-center text-2xl">✓</div><p class="eyebrow text-[#A77A55] mt-5">A sweet moment is in the making</p><h3 class="display text-4xl mt-2">Thank you, ${esc(o.name.split(' ')[0])}.</h3><p class="text-xs text-[#88756b] mt-2">Your order has been received.</p><div class="border-y border-dashed border-[#d9c8ba] my-6 py-5"><p class="eyebrow text-[#9a887e]">Your order ID</p><p class="display text-4xl tracking-wider mt-1">${o.id}</p><span class="inline-flex mt-3 rounded-full bg-[#e5efe5] text-[#426b49] px-3 py-2 text-[8px] font-extrabold uppercase tracking-wide">✓ ${esc(o.status)}</span></div>
+ <div class="text-left"><p class="field-label">Order summary</p>${o.items.map(x=>`<div class="flex justify-between gap-3 py-2 border-b border-[#e8ddd5] text-[10px]"><span class="flex-1">${esc(x.name)} × ${x.qty}<small class="block text-[#9a887e] mt-1">${esc(x.desc||'')}</small>${x.kind==='custom'?`<small class="block text-[#9a887e]">${esc(x.specs.weight)} · ${esc(x.specs.flavour)} · ${esc(x.specs.preference)}${x.specs.text?' · “'+esc(x.specs.text)+'”':''}${x.specs.theme?' · '+esc(x.specs.theme):''}</small>`:''}</span><b>${money(x.price*x.qty)}</b></div>`).join('')}
+ <div class="flex justify-between text-[10px] py-2"><span>Subtotal</span><b>${money(o.subtotal)}</b></div><div class="flex justify-between text-[10px] py-1"><span>Packaging &amp; ${o.fulfillment==='Self Pickup'?'pickup':'delivery'}</span><b>${money(o.packaging+o.delivery)}</b></div><div class="flex justify-between items-center border-t border-[#d9c8ba] mt-2 pt-3"><b class="text-[10px] uppercase">Total</b><strong class="display text-3xl">${money(o.total)}</strong></div>
+ <div class="mt-5 rounded-xl bg-white/70 p-4 text-[10px] leading-6"><b>${esc(o.fulfillment)}</b><br>${date} · ${esc(o.slot)}${o.address?'<br>'+esc(o.address):''}${o.gift?'<br>Gift note: '+esc(o.gift):''}</div></div>
+ <button onclick="closeDrawer();openOrders()" class="btn-primary rounded-full w-full py-4 mt-6 text-[10px] uppercase tracking-[.13em] font-extrabold">View My Orders</button><button onclick="closeDrawer()" class="text-[10px] font-bold text-[#8c776b] mt-4">Continue browsing</button></div>`;
+}
+function renderOrders(){
+ document.getElementById('drawerTitle').textContent='My Orders';
+ const orders=JSON.parse(localStorage.getItem('bbm_orders')||'[]');
+ document.getElementById('drawerContent').innerHTML=orders.length?`<p class="text-xs text-[#89776d] mb-5">Orders saved on this device.</p>${orders.map(o=>`<article class="border border-[#e8ddd5] rounded-2xl p-4 mb-3"><div class="flex justify-between gap-3"><div><p class="eyebrow text-[#A77A55]">${esc(o.id)}</p><h3 class="display text-2xl mt-1">${new Date(o.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</h3></div><b class="text-sm">${money(o.total)}</b></div><p class="text-[10px] text-[#806d63] mt-2">${o.items.reduce((s,x)=>s+x.qty,0)} item(s) · ${esc(o.fulfillment)} · ${esc(o.slot)}</p><span class="inline-flex mt-3 rounded-full bg-[#e5efe5] text-[#426b49] px-3 py-2 text-[8px] font-extrabold">${esc(o.status)}</span><button onclick="showSavedOrder('${o.id}')" class="block text-[10px] font-extrabold uppercase tracking-wide mt-4 underline underline-offset-4">View confirmation pass →</button></article>`).join('')}`:`<div class="h-full min-h-[350px] flex flex-col items-center justify-center text-center"><div class="text-3xl text-[#C89B6E]">♡</div><h3 class="display text-3xl mt-4">Your story starts here.</h3><p class="text-xs text-[#89776d] mt-2">Placed orders will be saved here on this device.</p><button onclick="closeDrawer();document.getElementById('menu').scrollIntoView()" class="btn-primary rounded-full px-6 py-3 mt-5 text-[10px] font-bold uppercase">Explore menu</button></div>`;
+}
+function showSavedOrder(id){const o=JSON.parse(localStorage.getItem('bbm_orders')||'[]').find(x=>x.id===id);if(o)renderPass(o)}
+function renderGallery(){
+ const filters=['All','Birthday Cakes','Wedding & Tiered','Bento & Hampers'];
+ document.getElementById('galleryFilters').innerHTML=filters.map(f=>`<button onclick="setGalleryFilter('${f}')" class="menu-tab ${galleryFilter===f?'active':''} rounded-full px-4 py-2.5 text-[9px] font-extrabold">${f}</button>`).join('');
+ const list=GALLERY.map((g,i)=>({...g,i})).filter(g=>galleryFilter==='All'||g.cat===galleryFilter);
+ document.getElementById('galleryGrid').innerHTML=list.map((g,i)=>`<button class="gallery-card rounded-xl aspect-[4/5] relative bg-[#eee5dd] ${i===1?'md:mt-8':''}" onclick="openLightbox('${g.src}','${esc(g.alt)}')" aria-label="Enlarge ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" class="w-full h-full object-cover"><span class="absolute bottom-3 left-3 bg-[#FDFBF7]/90 backdrop-blur rounded-full px-3 py-2 text-[8px] uppercase tracking-[.12em] font-extrabold">${esc(g.cat)}</span></button>`).join('');
+}
+function setGalleryFilter(f){galleryFilter=f;renderGallery()}
+function openLightbox(src,alt){document.getElementById('lightboxImage').src=src;document.getElementById('lightboxImage').alt=alt;const lb=document.getElementById('lightbox');lb.classList.remove('hidden');lb.classList.add('flex')}
+function closeLightbox(){const lb=document.getElementById('lightbox');lb.classList.add('hidden');lb.classList.remove('flex')}
+function submitInquiry(e){
+ e.preventDefault();const data={name:document.getElementById('inqName').value.trim(),phone:document.getElementById('inqPhone').value.trim(),type:document.getElementById('inqType').value,details:document.getElementById('inqDetails').value.trim(),createdAt:new Date().toISOString()};
+ const inquiries=JSON.parse(localStorage.getItem('bbm_inquiries')||'[]');inquiries.unshift(data);localStorage.setItem('bbm_inquiries',JSON.stringify(inquiries));
+ const msg=document.getElementById('inquirySuccess');msg.textContent=`Thank you, ${data.name.split(' ')[0]} — your inquiry has been saved in this browser. The bakery has not been notified.`;msg.classList.remove('hidden');e.target.reset();
+}
+function toggleMobile(){document.getElementById('mobileNav').classList.toggle('open')}
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+document.getElementById('year').textContent=new Date().getFullYear();
+renderMenu();buildChoices();renderGallery();updateCounts();
+</script>
+</body>
+</html>'''
+# Fix accidental non-ASCII typo in one image URL to a stable Unsplash photo identifier.
+html = html.replace('photo-1535254973040-607b大?auto=format&fit=crop&w=1000&q=85', 'photo-1535254973040-607b7f2e5e?auto=format&fit=crop&w=1000&q=85')
+# Make all generated files available at a verified path.
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} ({out.stat().st_size:,} bytes)")
